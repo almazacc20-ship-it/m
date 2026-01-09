@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "4000:4000"
+    # volumes: - .:/app  <-- Removed for production to ensure code is immutable
+    environment:
+      - PYTHONUNBUFFERED=1
+      - FLASK_ENV=production
+    restart: always
+    # The command below tells Gunicorn to run your app
+    # -w 4: uses 4 worker processes (adjust based on CPU cores)
+    # -b: binds the server to port 4000
+    command: gunicorn --workers 4 --bind 0.0.0.0:4000 app:app
